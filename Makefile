@@ -8,6 +8,7 @@ DOTFILES += Xresources
 DOTFILES += bash_aliases
 DOTFILES += bashrc
 DOTFILES += colordiffrc
+DOTFILES += editorconfig
 DOTFILES += gitconfig
 DOTFILES += gitfiles
 DOTFILES += gtkrc-2.0
@@ -18,7 +19,6 @@ DOTFILES += muttrc
 DOTFILES += notion
 DOTFILES += vim
 DOTFILES += vrapperrc
-DOTFILES += wallpaper.jpg
 DOTFILES += xsessionrc
 
 install: $(addprefix $(HOME)/.,$(DOTFILES))
@@ -28,19 +28,3 @@ $(HOME)/.%: %
 	@ echo '$@ -> $(REL_ROOT)/$<'
 	@ ln -sf "$(REL_ROOT)/$<" "$@"
 
-BINFILES := auto_away.py
-BINFILES += backup.sh
-BINFILES += ctags-global
-BINFILES += ctags-local
-BINFILES += haste
-BINFILES += redemo.py
-
-install: $(HOME)/bin | $(addprefix $(HOME)/bin/,$(BINFILES))
-
-$(HOME)/bin:
-	mkdir -p "$@"
-
-$(HOME)/bin/%: bin/%
-	@ ! test -e "$@" || rm -rf -- "$@"
-	@ echo '$@ -> ../$(REL_ROOT)/$<'
-	@ ln -sf "../$(REL_ROOT)/$<" "$@"

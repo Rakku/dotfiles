@@ -13,6 +13,9 @@ function op()
 
 unalias -a
 
+alias tag='mid3v2'
+alias ydl='youtube-dl -x --audio-format mp3'
+
 alias mkdir='mkdir -p'
 
 alias h='history'
@@ -81,11 +84,12 @@ function ff() {
 	find . | grep -i $1
 }
 
-#if type colordiff >/dev/null 2>&1; then
-#	alias diff='colordiff -Naup'
-#else
-#	alias diff='diff -Naup'
-#fi
+if type colordiff >/dev/null 2>&1; then
+	alias gdiff='colordiff -Naup'
+else
+	alias gdiff='diff -Naup'
+fi
+
 if type pinfo >/dev/null 2>&1; then
 	alias info=pinfo
 fi

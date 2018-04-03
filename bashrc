@@ -45,6 +45,7 @@ fancy_prompt() {
 	local RED="\[\e[1;38;5;88m\]"	# username: bold red 88
 	local red="\[\e[38;5;88m\]"	# host: bold red 88
 	local gold=$y			# current directory: yellow 220
+	local GREEN=$"\[\e[1;38;5;34m\]"
 	local green=$"\[\e[38;5;34m\]"	# git: green 34
 
 	if [ `id -u` = 0 ]; then
@@ -52,7 +53,7 @@ fancy_prompt() {
 		export PS1="$R\u$Z$r@\h$Z:$c\w$Z$y\$$Z "
 	else
 		#export PS1="$G\u$Z$g@\h$Z:$c\w$Z$p\$(__git_ps1 ' %s')$Z$y\$$Z "
-		export PS1="$RED\u$Z$red@\h$Z:$gold\w$Z$green\$(__git_ps1 ' %s')$Z$G\$$Z "
+		export PS1="$RED\u$Z$red@\h$Z:$gold\w$Z$green\$(__git_ps1 ' %s')$Z$GREEN\$$Z "
 	fi
 }
 fancy_prompt

@@ -41,15 +41,30 @@ fancy_prompt() {
 	local p="\[\e[38;5;197m\]"	# git: pink 197
 	local c="\[\e[38;5;47m\]"	# current directory: green 47
 
+	# My colors
+	local RED="\[\e[1;38;5;88m\]"	# username: bold red 88
+	local red="\[\e[38;5;88m\]"	# host: bold red 88
+	local gold=$y			# current directory: yellow 220
+	local green=$"\[\e[38;5;34m\]"	# git: green 34
+
 	if [ `id -u` = 0 ]; then
 		# custom color for 'root'
 		export PS1="$R\u$Z$r@\h$Z:$c\w$Z$y\$$Z "
 	else
-		export PS1="$G\u$Z$g@\h$Z:$c\w$Z$p\$(__git_ps1 ' %s')$Z$y\$$Z "
+		#export PS1="$G\u$Z$g@\h$Z:$c\w$Z$p\$(__git_ps1 ' %s')$Z$y\$$Z "
+		export PS1="$RED\u$Z$red@\h$Z:$gold\w$Z$green\$(__git_ps1 ' %s')$Z$G\$$Z "
 	fi
 }
 fancy_prompt
 unset -f fancy_prompt
+
+if [ -f /usr/share/bash-completion/completions/git ]; then
+    source /usr/share/bash-completion/completions/git
+
+    # Add git completion to aliases
+    __git_complete g __git_main
+    __git_complete gg _git_grep
+fi
 
 if [ -f ~/.bash_aliases ]; then
 	. ~/.bash_aliases

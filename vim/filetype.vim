@@ -12,3 +12,4 @@ au BufNewFile,BufRead components		setf make
 au BufNewFile,BufRead *.inc			setf rst
 
 au BufRead,BufNewFile /etc/nginx/*		setf nginx
+au BufNewFile,BufRead *.yang 			setf yang

@@ -1,12 +1,12 @@
 # vim: ft=gitconfig
 
 [user]
-	email = robin.jarry@6wind.com
-	name = Robin Jarry
+	email = simon.ravier@6wind.com
+	name = Simon Ravier
 
 [core]
 	editor = vim
-	excludesfile = /usr/home/jarry/.gitfiles/gitignore
+	excludesfile = /opt/home/ravier/.gitfiles/gitignore
 	abbrev = 12
 	pager = less -RSFX
 
@@ -24,7 +24,7 @@
 	chainreplyto = false
 	confirm = always
 	envelopesender = auto
-	smtpuser = robin.jarry@6wind.com
+	smtpuser = simon.ravier@6wind.com
 	smtpserver = smtp.gmail.com
 	smtpserverport = 465
 	smtpencryption = ssl
@@ -43,7 +43,10 @@
 
 [alias]
 	chpick = cherry-pick -sxe
+	d = diff
+	ds = diff --staged
 	s = status --short --branch
+	sh = show
 	g = grep
 	ri = rebase -i
 	ra = rebase --abort
@@ -53,8 +56,12 @@
 	co = checkout
 	a = add -u
 	l = log --oneline
+	files = log --oneline --name-status
 	lfixes = log --pretty=fixes
+	sl = stash list
+	ss = stash show -p
 	web = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-web
+	find-all = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-find-all-components
 	grep-all = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-grep-all-components
 	components = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-components
 	list-pr = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-list-pr
@@ -83,5 +90,7 @@
 	default = nothing
 
 [gitweb]
-	projectroot = /usr/home/jarry/.gitweb
+	projectroot = /var/www/gitweb-repos
 	urlprefix = /gitweb/
+[uploadArchive]
+	allowUnreachable = true

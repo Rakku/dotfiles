@@ -19,4 +19,4 @@ numlockx on
 xmodmap ~/.Xmodmap
 
 # change desktop background
-display -window root ~/.wallpaper.jpg
+#display -window root ~/.wallpaper.jpg

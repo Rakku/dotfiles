@@ -1,12 +1,12 @@
 # vim: ft=gitconfig
 
 [user]
-	email = simon.ravier@6wind.com
-	name = Simon Ravier
+	name = Kazesoushi
+	email = kazesoushi@gmail.com
 
 [core]
 	editor = vim
-	excludesfile = /opt/home/ravier/.gitfiles/gitignore
+	excludesfile = /home/soushi/.gitfiles/gitignore
 	abbrev = 12
 	pager = less -RSFX
 
@@ -19,15 +19,15 @@
 [pretty]
 	fixes = Fixes: %h (\"%s\")
 
-[sendemail]
-	suppressfrom = true
-	chainreplyto = false
-	confirm = always
-	envelopesender = auto
-	smtpuser = simon.ravier@6wind.com
-	smtpserver = smtp.gmail.com
-	smtpserverport = 465
-	smtpencryption = ssl
+#[sendemail]
+#	suppressfrom = true
+#	chainreplyto = false
+#	confirm = always
+#	envelopesender = auto
+#	smtpuser = kazesoushi@gmail.com
+#	smtpserver = smtp.gmail.com
+#	smtpserverport = 465
+#	smtpencryption = ssl
 
 [color]
 	diff = auto
@@ -43,10 +43,10 @@
 
 [alias]
 	chpick = cherry-pick -sxe
+	sh = show
+	s = status --short --branch
 	d = diff
 	ds = diff --staged
-	s = status --short --branch
-	sh = show
 	g = grep
 	ri = rebase -i
 	ra = rebase --abort
@@ -60,22 +60,18 @@
 	lfixes = log --pretty=fixes
 	sl = stash list
 	ss = stash show -p
-	web = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-web
-	find-all = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-find-all-components
-	grep-all = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-grep-all-components
-	components = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-components
-	list-pr = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-list-pr
-	remote-add-backport = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-remote-add-backport
-	w = !/aston/h_debit/deliveries/infrastructure/git-tools/scripts/git-web add
+#	web = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web
+#	grep-all = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-grep-all-components
+#	w = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web add
 
-[url "git://scm/"]
-	InsteadOf = "/aston/h_debit/scm/git/projects/"
+#[url "git://scm/"]
+#	InsteadOf = "/aston/h_debit/scm/git/projects/"
+#	InsteadOf = "/mnt/sources/git/"
 
-[url "git@scm:projects/"]
-	pushInsteadOf = "git://scm/"
-
-[url "git@scm:projects/"]
-	pushInsteadOf = "/aston/h_debit/scm/git/projects/"
+#[url "git@scm:/mnt/sources/git/"]
+#	pushInsteadOf = "git://scm/"
+#	pushInsteadOf = "/aston/h_debit/scm/git/projects/"
+#	pushInsteadOf = "/mnt/sources/git/"
 
 [merge]
 	tool = p4merge
@@ -89,8 +85,9 @@
 [push]
 	default = nothing
 
-[gitweb]
-	projectroot = /var/www/gitweb-repos
-	urlprefix = /gitweb/
-[uploadArchive]
-	allowUnreachable = true
+#[gitweb]
+#	projectroot = /var/www/gitweb-repos
+#	urlprefix = /gitweb/
+
+#[uploadArchive]
+#	allowUnreachable = true

@@ -58,12 +58,18 @@ fancy_prompt() {
 fancy_prompt
 unset -f fancy_prompt
 
-if [ -f /usr/share/bash-completion/completions/git ]; then
-    source /usr/share/bash-completion/completions/git
+if [ -f /usr/share/bash-completion/completions/git-prompt ]; then
+	# bash-prompt-git
+	source /usr/share/bash-completion/completions/git-prompt
+fi
 
-    # Add git completion to aliases
-    __git_complete g __git_main
-    __git_complete gg _git_grep
+if [ -f /usr/share/bash-completion/completions/git ]; then
+	# bash-completion-git
+	source /usr/share/bash-completion/completions/git
+
+	# Add git completion to aliases
+	__git_complete g __git_main
+	__git_complete gg _git_grep
 fi
 
 if [ -f ~/.bash_aliases ]; then

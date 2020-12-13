@@ -52,10 +52,9 @@ if command ls --color=auto &>/dev/null; then
 fi
 alias ls="ls $lsopt"
 unset lsopt
-alias la="ls -A"
-alias ll="ls -l"
 alias l="ls -l"
-alias lla="ls -lA"
+alias la="l -A"
+alias lt="l -t"
 
 function env() {
 	if [ $# -eq 0 ]; then

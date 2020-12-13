@@ -1,7 +1,8 @@
 .PHONY: install
 install:
 
-REL_ROOT := $(shell python -c "import os.path; print os.path.relpath('$(CURDIR)', '$(HOME)')")
+#REL_ROOT := $(shell python -c "import os.path; print os.path.relpath('$(CURDIR)', '$(HOME)')")
+REL_ROOT = $(shell pwd)/
 
 DOTFILES := Xmodmap
 DOTFILES += Xresources
@@ -25,6 +26,6 @@ install: $(addprefix $(HOME)/.,$(DOTFILES))
 
 $(HOME)/.%: %
 	@ ! test -e "$@" || rm -rf -- "$@"
-	@ echo '$@ -> $(REL_ROOT)/$<'
-	@ ln -sf "$(REL_ROOT)/$<" "$@"
+	@ echo '$@ -> $(REL_ROOT)$<'
+	@ ln -sf "$(REL_ROOT)$<" "$@"
 

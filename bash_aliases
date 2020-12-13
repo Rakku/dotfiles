@@ -13,6 +13,15 @@ function op()
 
 unalias -a
 
+#alias todo='netstat -tulanp'
+#alias todo='iptables -nvL --line-numbers'
+#alias todo='curl -I'
+
+# Soft alias
+alias doc="sphinx-build . _doc/"
+
+alias imginfo='identify -verbose'
+
 alias ydl='youtube-dl -x --audio-format mp3'
 
 alias tag='mid3v2'
@@ -23,8 +32,15 @@ alias tag_label='tag --TPUB'
 alias tag_mood='tag --TMOO'
 alias tag_riddim='tag --TCOMM'
 
+
+function utf8() {
+	iconv -f ISO-8859-1 -t UTF-8 "$1" -o "$1"
+}
+
+# System alias
 alias mkdir='mkdir -p'
 
+alias f='file'
 alias h='history'
 alias j='jobs -l'
 alias which='type -a'
@@ -91,6 +107,7 @@ function ff() {
 }
 
 if type colordiff >/dev/null 2>&1; then
+	alias diff='colordiff -Nap'
 	alias gdiff='colordiff -Naup'
 else
 	alias gdiff='diff -Naup'

@@ -56,7 +56,7 @@
 	co = checkout
 	a = add -u
 	l = log --oneline
-	files = log --oneline --name-status
+	f = log --oneline --name-status
 	lfixes = log --pretty=fixes
 	sl = stash list
 	ss = stash show -p

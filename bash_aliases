@@ -13,58 +13,38 @@ function op()
 
 unalias -a
 
-#alias todo='netstat -tulanp'
-#alias todo='iptables -nvL --line-numbers'
-#alias todo='curl -I'
-
-# Soft alias
-alias doc="sphinx-build . _doc/"
-
-alias imginfo='identify -verbose'
-
-alias ydl='youtube-dl -x --audio-format mp3'
-
-alias tag='mid3v2'
-alias tags='tag -f'
-alias untag='tag --delete-frames'
-alias tag_subgenre='tag --TIT1'
-alias tag_label='tag --TPUB'
-alias tag_mood='tag --TMOO'
-alias tag_riddim='tag --TCOMM'
-
-
-function utf8() {
-	iconv -f ISO-8859-1 -t UTF-8 "$1" -o "$1"
-}
-
-# System alias
-alias mkdir='mkdir -p'
-
-alias f='file'
+# Env
 alias h='history'
 alias j='jobs -l'
 alias which='type -a'
 alias path='echo -e ${PATH//:/\\n}'
 alias libpath='echo -e ${LD_LIBRARY_PATH//:/\\n}'
 
-alias du='du -kh'       # Makes a more readable output.
-alias df='df -kTh'
+function env() {
+	if [ $# -eq 0 ]; then
+		command env | sort
+	else
+		command env "$@"
+	fi
+}
 
-alias v="vim"
-alias vi="vim"
-alias e="emacs -nw"
+# Files
+alias mkdir='mkdir -p'
+alias f='file'
+alias imginfo='identify -verbose'
 
-alias grep='grep --color=auto'
+function utf8() {
+	iconv -f ISO-8859-1 -t UTF-8 "$1" -o "$1"
+}
 
-alias g='git'
-alias gg='git grep -n'
-alias ggg='grep -r'
+function ff() {
+	# fuzzy find (case insensitive)
+	find . | grep -i $1
+}
 
+# ls
 if dircolors &>/dev/null; then
 	eval `dircolors`
-elif uname -s | grep -qE 'Darwin|FreeBSD'; then
-	export CLICOLOR=1
-	export LSCOLORS=ExgxfxdxCxegedabagacad
 fi
 lsopt="-hF"
 if command ls --time-style=iso &>/dev/null; then
@@ -78,33 +58,16 @@ unset lsopt
 alias l="ls -l"
 alias la="l -A"
 alias lt="l -t"
+# ls
 
-function env() {
-	if [ $# -eq 0 ]; then
-		command env | sort
-	else
-		command env "$@"
-	fi
-}
+alias grep='grep --color=auto'
+alias g='git'
+alias gg='git grep -n'
+alias ggg='grep -r'
 
-tracker=/aston/h_debit/deliveries/infrastructure/tracker
-if [ -f $tracker/extras/bash_completion.d/trk ]; then
-	. $tracker/extras/bash_completion.d/trk
-fi
-unset tracker
-
-alias sshunsafe='ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
-alias scpunsafe='scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
-key=/aston/h_debit/deliveries/delivery/packager/master/ansible/FS/home/rbb/.ssh/robobuild
-if [ -f $key ]; then
-	alias sshrbb="ssh -i $key -l robobuild"
-	alias scprbb="scp -i $key -o User=robobuild"
-fi
-
-# fuzzy find (case insensitive)
-function ff() {
-	find . | grep -i $1
-}
+alias v="vim"
+alias vi="vim"
+alias e="emacs -nw"
 
 if type colordiff >/dev/null 2>&1; then
 	alias diff='colordiff -Nap'
@@ -113,12 +76,38 @@ else
 	alias gdiff='diff -Naup'
 fi
 
-if type pinfo >/dev/null 2>&1; then
-	alias info=pinfo
+alias doc="sphinx-build . _doc/"
+
+# Music
+alias tag='mid3v2'
+alias tags='tag -f'
+alias untag='tag --delete-frames'
+alias tag_subgenre='tag --TIT1'
+alias tag_label='tag --TPUB'
+alias tag_mood='tag --TMOO'
+alias tag_riddim='tag --TCOMM'
+
+alias ydl='youtube-dl -x --audio-format mp3'
+
+# System
+alias du='du -kh'       # Makes a more readable output.
+alias df='df -kTh'
+
+#alias netsock='netstat -patun'
+#alias iptables-dump='iptables -nvL --line-numbers'
+#alias todo='iptables-save'
+
+# Remote
+#alias curlinfo='curl -I'
+alias sshunsafe='ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+alias scpunsafe='scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
+key=/aston/h_debit/deliveries/delivery/packager/master/ansible/FS/home/rbb/.ssh/robobuild
+if [ -f $key ]; then
+	alias sshrbb="ssh -i $key -l robobuild"
+	alias scprbb="scp -i $key -o User=robobuild"
 fi
 
-alias makedoc='make -f ~/devel/doc-tools/doc-tools.mk'
-
+# Help
 # enable color in man pages: bold is CYAN, underline is GREEN
 function man() {
 	LESS_TERMCAP_md=$'\e[1;36m' \
@@ -127,3 +116,7 @@ function man() {
 	LESS_TERMCAP_ue=$'\e[0m' \
 	command man "$@"
 }
+
+if type pinfo >/dev/null 2>&1; then
+	alias info=pinfo
+fi

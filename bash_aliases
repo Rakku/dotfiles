@@ -13,8 +13,15 @@ function op()
 
 unalias -a
 
-alias tag='mid3v2'
 alias ydl='youtube-dl -x --audio-format mp3'
+
+alias tag='mid3v2'
+alias tags='tag -f'
+alias untag='tag --delete-frames'
+alias tag_subgenre='tag --TIT1'
+alias tag_label='tag --TPUB'
+alias tag_mood='tag --TMOO'
+alias tag_riddim='tag --TCOMM'
 
 alias mkdir='mkdir -p'
 

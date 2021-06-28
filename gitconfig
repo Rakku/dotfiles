@@ -60,9 +60,9 @@
 	lfixes = log --pretty=fixes
 	sl = stash list
 	ss = stash show -p
+#	w = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web add
 #	web = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web
 #	grep-all = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-grep-all-components
-#	w = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web add
 
 #[url "git://scm/"]
 #	InsteadOf = "/aston/h_debit/scm/git/projects/"

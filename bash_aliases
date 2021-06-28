@@ -42,7 +42,6 @@ function ff() {
 	find . | grep -i $1
 }
 
-# ls
 if dircolors &>/dev/null; then
 	eval `dircolors`
 fi
@@ -58,12 +57,20 @@ unset lsopt
 alias l="ls -l"
 alias la="l -A"
 alias lt="l -t"
-# ls
+alias ll="ls -CF"
 
-alias grep='grep --color=auto'
+alias c='cat'
+alias t='tree'
+alias td='tree -d'
+
 alias g='git'
 alias gg='git grep -n'
-alias ggg='grep -r'
+alias git-grep-all='git branch-local | xargs git grep'
+
+alias grep='grep --color=auto'
+alias cgrep='grep --color=always'
+alias gr='grep -r'
+alias gR='grep -R'
 
 alias v="vim"
 alias vi="vim"

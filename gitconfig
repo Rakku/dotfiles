@@ -15,6 +15,7 @@
 	findrenames = true
 	findcopies = true
 	indentHeuristic = true
+	colorMoved = blocks
 
 [pretty]
 	fixes = Fixes: %h (\"%s\")
@@ -30,8 +31,19 @@
 #	smtpencryption = ssl
 
 [color]
+	status = auto
 	diff = auto
 	ui = auto
+
+[color "diff"]
+	newMoved = bold green
+	oldMoved = bold red
+
+[color "status"]
+	header = bold cyan
+	added = green
+	changed = bold red
+	untracked = bold yellow
 
 [color "grep"]
 	filename = magenta
@@ -45,6 +57,7 @@
 	chpick = cherry-pick -sxe
 	sh = show
 	s = status --short --branch
+	st = status --no-short
 	d = diff
 	ds = diff --staged
 	g = grep

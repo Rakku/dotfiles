@@ -11,6 +11,9 @@ Meta-RUBOUT: backward-kill-word
 # Use ctrl + delete to delete current word
 "\e[3;5~": kill-word
 
+# meta-j => jobs
+"\ej": "jobs\n"
+
 # Completion becomes case insensitive
 #set completion-ignore-case on
 

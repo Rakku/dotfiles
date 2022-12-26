@@ -8,7 +8,7 @@ end_of_line = lf
 insert_final_newline = true
 charset = utf-8
 
-[**.{py,cpp}]
+[**.{py,cpp,sh,conf}]
 indent_style = space
 indent_size = 4
 
@@ -19,9 +19,6 @@ indent_size = 3
 [**.{yang,yaml,xml,json,awk}]
 indent_style = space
 indent_size = 2
-
-[**.{sh,conf}]
-indent_style = tab
 
 [Makefile]
 indent_style = tab

@@ -26,6 +26,7 @@ export LESS='-RS'
 export TERM='xterm-256color'
 export LC_ALL='en_US.utf-8'
 export LANG=$LC_ALL
+export PATH=$PATH:~/.cargo/bin
 
 #--------------#
 # shell prompt #

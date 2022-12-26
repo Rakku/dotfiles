@@ -60,6 +60,7 @@ alias lt="l -t"
 alias ll="ls -CF"
 
 alias c='cat'
+alias b='bat'
 alias t='tree'
 alias td='tree -d'
 

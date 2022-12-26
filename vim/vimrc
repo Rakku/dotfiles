@@ -12,7 +12,7 @@ set modelines=5
 set mouse=
 
 "Yank-into/paste-from X selection clipboard (paste with middle mouse) by default
-set clipboard=unnamed
+set clipboard=unnamedplus
 
 "Show tabs, trailing spaces, etc.
 set list

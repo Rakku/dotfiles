@@ -29,10 +29,6 @@ function env() {
 }
 
 # Files
-alias mkdir='mkdir -p'
-alias f='file'
-alias imginfo='identify -verbose'
-
 function utf8() {
 	iconv -f ISO-8859-1 -t UTF-8 "$1" -o "$1"
 }
@@ -59,10 +55,13 @@ alias la="l -A"
 alias lt="l -t"
 alias ll="ls -CF"
 
+alias f='file'
 alias c='cat'
 alias b='bat'
 alias t='tree'
 alias td='tree -d'
+alias imginfo='identify -verbose'
+alias mkdir='mkdir -p'
 
 alias g='git'
 alias gg='git grep -n'

@@ -7,6 +7,7 @@ REL_ROOT = $(shell pwd)/
 DOTFILES := Xmodmap
 DOTFILES += Xresources
 DOTFILES += bash_aliases
+DOTFILES += bash_colors
 DOTFILES += bashrc
 DOTFILES += colordiffrc
 DOTFILES += editorconfig

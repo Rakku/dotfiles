@@ -28,6 +28,21 @@ function env() {
 	fi
 }
 
+# Pkg
+alias f2pkg='dpkg -S'
+alias pkg2f='dpkg -L'
+
+function pkgfreeze() {
+    # Compare apt initial-status VS current status
+    comm -23 <(apt-mark showmanual | sort -u) <(zcat /var/log/installer/initial-status.gz | sed -n 's/^Package: //p' | sort -u)
+
+    # Option 2:
+    # (z)cat /var/log/apt/history.log(.*.gz)
+
+    # Equivalent for python:
+    # pip freeze
+}
+
 # Files
 function utf8() {
 	iconv -f ISO-8859-1 -t UTF-8 "$1" -o "$1"

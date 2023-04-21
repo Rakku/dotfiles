@@ -77,6 +77,9 @@ alias v="vim"
 alias vi="vim"
 alias e="emacs -nw"
 
+# trailing space SHOULD trigger alias support for next word (aka the xargs cmd)
+alias xargs="xargs "
+
 if type colordiff >/dev/null 2>&1; then
 	alias diff='colordiff -Nap'
 	alias gdiff='colordiff -Naup'

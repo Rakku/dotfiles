@@ -38,9 +38,7 @@ function ff() {
 	find . | grep -i $1
 }
 
-if dircolors &>/dev/null; then
-	eval `dircolors`
-fi
+
 lsopt="-hF"
 if command ls --time-style=iso &>/dev/null; then
 	lsopt="$lsopt --time-style=iso"

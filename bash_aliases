@@ -98,7 +98,8 @@ alias tag_label='tag --TPUB'
 alias tag_mood='tag --TMOO'
 alias tag_riddim='tag --TCOMM'
 
-alias ydl='youtube-dl -x --audio-format mp3'
+#alias ydl='youtube-dl -x --audio-format mp3'
+alias ydl='~/work/git/pub/youtube-dl/youtube-dl -x --audio-format mp3'
 
 # System
 alias du='du -kh'       # Makes a more readable output.

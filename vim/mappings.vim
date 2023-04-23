@@ -41,7 +41,7 @@ map <S-Enter> O<Esc>
 nnoremap <Enter> o<Esc>
 
 "Display <tab>s etc...
-nnoremap <Esc>P :set paste!<CR>
+"nnoremap <Esc>P :set paste!<CR>
 nnoremap <Esc>N :set number!<CR>
 
 "Only tabs (8 spaces per level)
@@ -56,39 +56,6 @@ set hidden
 "Switch buffers bindings
 nnoremap <C-PageUp> :bprev<CR>
 nnoremap <C-PageDown> :bnext<CR>
-
-"-----------------------------------------------------------------------------
-"6WIND
-"-----------------------------------------------------------------------------
-
-function InsertAckedBy()
-	let expr = input('Acked-by: ')
-	let cmd = '~/bin/acked-by.py ' . expr
-	put =system(cmd)
-endfunction
-
-nnoremap <F4> :call InsertAckedBy()<CR>
-
-"Pipe selection to hastebin and print URL in statusbar
-vnoremap Y <esc>:'<,'>:w !haste<CR>
-
-function InsertLicense()
-	let license = 'Copyright ' . strftime('%Y') . ' 6WIND S.A.'
-
-	if b:current_syntax == 'rst'
-		let copyright = '.. ' . license
-	elseif b:current_syntax == 'c'
-		let copyright = '/* ' . license . ' */'
-	elseif b:current_syntax == 'vim'
-		let copyright = '"' . license
-	else "shell, python, Makefile, etc.
-		let copyright = '# ' . license
-	endif
-
-	put =copyright
-endfunction
-
-nnoremap <C-l> :call InsertLicense()<CR>
 
 "-----------------------------------------------------------------------------
 "tags

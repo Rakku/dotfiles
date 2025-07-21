@@ -29,6 +29,9 @@ function env() {
 }
 
 # Pkg
+alias rpmlist='rpm -qa'
+alias rpminfo='rpm -qpl'
+
 alias f2pkg='dpkg -S'
 alias pkg2f='dpkg -L'
 
@@ -53,7 +56,7 @@ function ff() {
 	find . | grep -i $1
 }
 
-
+# ls
 lsopt="-hF"
 if command ls --time-style=iso &>/dev/null; then
 	lsopt="$lsopt --time-style=iso"
@@ -67,7 +70,11 @@ alias l="ls -l"
 alias la="l -A"
 alias lt="l -t"
 alias ll="ls -CF"
+# ls
+alias t='tree'
+alias td='tree -d'
 
+# Files
 alias f='file'
 alias c='cat'
 alias b='bat'
@@ -78,7 +85,7 @@ alias mkdir='mkdir -p'
 
 alias g='git'
 alias gg='git grep -n'
-alias git-grep-all='git branch-local | xargs git grep'
+alias git-grep-all="git branch -a | tr -d \* | sed '/->/d' | xargs git grep"
 
 alias grep='grep --color=auto'
 alias cgrep='grep --color=always'
@@ -110,8 +117,9 @@ alias tag_label='tag --TPUB'
 alias tag_mood='tag --TMOO'
 alias tag_riddim='tag --TCOMM'
 
+alias ydl='yt-dlp -x --audio-format mp3'
 #alias ydl='youtube-dl -x --audio-format mp3'
-alias ydl='~/work/git/pub/youtube-dl/youtube-dl -x --audio-format mp3'
+#alias ydl='~/work/git/pub/youtube-dl/youtube-dl -x --audio-format mp3'
 
 # System
 alias du='du -kh'       # Makes a more readable output.
@@ -144,3 +152,39 @@ function man() {
 if type pinfo >/dev/null 2>&1; then
 	alias info=pinfo
 fi
+
+# CSV files
+# Visualize CSV files in columns
+alias csv-format='column -s";" -tne'
+
+# Display numbering of CSV header entries
+alias csv-header="awk -F\";\" '{if (NR==1) {for(i=1;i<=NF;i++){print i,\$i}}}'"
+
+# Sort a CSV file in place, ignoring its first line (header)
+csv-sort () {
+    if [ $# -lt 1 ]; then
+        echo "Missing mandatory param: path of CSV file to sort"
+        return 1
+    fi
+    input="$1"
+    output=$(mktemp)
+    head -1 "$input" > "$output"
+    awk '{if (FNR > 1) print $0}' "$input" | LC_ALL=C sort >> "$output"
+    mv "$output" "$input"
+}
+
+# Core dumps
+# Enable all cores generation
+ulimit -c unlimited
+
+# function to open the last generated core
+lastcore () {
+    CORE_PATH=/srv/data/cores/
+    CORE=$(ls -rt $CORE_PATH | grep -v -- '-binary' | tail -n1)
+    CORE_EXE=$(echo $CORE | sed -e "s/\(.*\)\..*\..*\..*/\1/")
+    CORE_EXE_PATH=$(find . -type f,l -name $CORE_EXE -print -quit)
+    gdb $CORE_EXE_PATH $CORE_PATH$CORE "$@"
+}
+
+# OTP auth
+alias otp='snap run authy'

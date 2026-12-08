@@ -1,24 +1,24 @@
 # vim: ft=gitconfig
 
 [user]
-	name = Kazesoushi
-	email = kazesoushi@gmail.com
+    name = Kazesoushi
+    email = kazesoushi@gmail.com
 
 [core]
-	editor = vim
-	excludesfile = /home/soushi/.gitfiles/gitignore
-	abbrev = 12
-	pager = less -RSFX
+    editor = vim
+    excludesfile = /home/soushi/.gitfiles/gitignore
+    abbrev = 12
+    pager = less -RSFX
 
 [diff]
-	algorithm = histogram
-	findrenames = true
-	findcopies = true
-	indentHeuristic = true
-	colorMoved = blocks
+    algorithm = histogram
+    findrenames = true
+    findcopies = true
+    indentHeuristic = true
+    colorMoved = blocks
 
 [pretty]
-	fixes = Fixes: %h (\"%s\")
+    fixes = Fixes: %h (\"%s\")
 
 #[sendemail]
 #	suppressfrom = true
@@ -31,50 +31,50 @@
 #	smtpencryption = ssl
 
 [color]
-	status = auto
-	diff = auto
-	ui = auto
+    status = auto
+    diff = auto
+    ui = auto
 
 [color "diff"]
-	newMoved = bold green
-	oldMoved = bold red
+    newMoved = bold green
+    oldMoved = bold red
 
 [color "status"]
-	header = bold cyan
-	added = green
-	changed = bold red
-	untracked = bold yellow
+    header = bold cyan
+    added = green
+    changed = bold red
+    untracked = bold yellow
 
 [color "grep"]
-	filename = magenta
+    filename = magenta
 
 [color "grep-all-components"]
-	filename = magenta
-	component = green
-	branch = reset
+    filename = magenta
+    component = green
+    branch = reset
 
 [alias]
     b = branch
     br = branch -vv
-	chpick = cherry-pick -sxe
-	sh = show
-	s = status --short --branch
-	st = status --no-short
-	d = diff
-	ds = diff --staged
-	g = grep
-	ri = rebase -i
-	ra = rebase --abort
-	rc = rebase --continue
-	ci = commit -s
-	ca = commit --amend
-	co = checkout
-	a = add -u
-	l = log --oneline
-	f = log --oneline --name-status
-	lfixes = log --pretty=fixes
-	sl = stash list
-	ss = stash show -p
+    chpick = cherry-pick -sxe
+    sh = show
+    s = status --short --branch
+    st = status --no-short
+    d = diff
+    ds = diff --staged
+    g = grep
+    ri = rebase -i
+    ra = rebase --abort
+    rc = rebase --continue
+    ci = commit -s
+    ca = commit --amend
+    co = checkout
+    a = add -u
+    l = log --oneline
+    f = log --oneline --name-status
+    lfixes = log --pretty=fixes
+    sl = stash list
+    ss = stash show -p
 #	w = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web add
 #	web = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-web
 #	grep-all = !/mnt/sources/clones/infrastructure/git-tools/scripts/git-grep-all-components
@@ -89,16 +89,16 @@
 #	pushInsteadOf = "/mnt/sources/git/"
 
 [merge]
-	tool = p4merge
+    tool = p4merge
 
 [log]
-	decorate = true
+    decorate = true
 
 [pull]
-	rebase = true
+    rebase = true
 
 [push]
-	default = nothing
+    default = nothing
 
 #[gitweb]
 #	projectroot = /var/www/gitweb-repos

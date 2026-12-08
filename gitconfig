@@ -54,6 +54,8 @@
 	branch = reset
 
 [alias]
+    b = branch
+    br = branch -vv
 	chpick = cherry-pick -sxe
 	sh = show
 	s = status --short --branch
